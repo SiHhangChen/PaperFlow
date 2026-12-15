@@ -1,0 +1,17 @@
+\section{Numerical example}
+Figure~\ref{fig:variance} compares two sensors with the same noise variance. One sensor produces independent errors. The other shares a small error across all measurements in a batch.
+
+\begin{center}
+\includegraphics[width=0.97\linewidth]{variance.pdf}
+\captionof{figure}{Relative variance of the sample mean as the number of observations increases.}
+\label{fig:variance}
+\end{center}
+
+For $n=16$, the relative variance is $0.0625$ when the errors are independent. At a correlation of $0.2$, the relative variance rises to $0.25$. These values follow directly from Equation~\eqref{eq:variance}.
+
+\section{A practical limit}
+As the number of measurements grows, the contribution of independent fluctuations vanishes. The remaining variance is
+\begin{equation}
+  \lim_{n\to\infty}\Var(\bar{X}_n)=\rho\sigma^2 .
+\end{equation}
+A shared temperature drift can create this pattern. A useful experiment is to compare repeated readings within one batch with readings taken after recalibration. The difference helps identify whether collecting more samples or changing the calibration procedure will have a larger effect.

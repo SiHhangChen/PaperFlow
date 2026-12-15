@@ -1,0 +1,539 @@
+.pf-paper {
+  font:
+    var(--pf-size, 17px) / var(--pf-line, 1.88) 'Noto Serif CJK SC',
+    'Songti SC',
+    'SimSun',
+    Georgia,
+    serif;
+  color: var(--pf-ink, #202a3b);
+  max-width: 48em;
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.pf-block {
+  position: relative;
+  margin-block: 1em;
+  scroll-margin: 52px;
+  break-inside: auto;
+}
+.pf-text {
+  font: inherit;
+  margin: 0;
+  white-space: normal;
+}
+.pf-title {
+  margin: 0 0 1em;
+}
+.pf-title h1,
+.pf-heading .pf-text,
+.pf-abstract-title {
+  font-weight: 700;
+  line-height: 1.48;
+  letter-spacing: -0.02em;
+}
+.pf-title h1 {
+  font-size: 1.78em;
+  line-height: 1.36;
+}
+.pf-heading {
+  margin: 1.7em 0 0.6em;
+  break-after: avoid;
+}
+.pf-heading h2 {
+  font-size: 1.38em;
+}
+.pf-heading h3,
+.pf-abstract-title {
+  font-size: 1.19em;
+}
+.pf-heading .pf-source,
+.pf-title .pf-source {
+  font-size: 1.05em;
+  font-weight: 500;
+}
+.pf-source {
+  margin-bottom: 0.6em;
+  color: var(--pf-dim, #617087);
+  font:
+    1em/1.65 Georgia,
+    'Noto Serif CJK SC',
+    serif;
+}
+.pf-abstract {
+  background: var(--pf-tint, #f3f6fb);
+  border-radius: 6px;
+  padding: 1.1em 1.25em;
+  font-size: 0.96em;
+}
+.pf-abstract-title {
+  margin: 0 0 0.4em;
+}
+.pf-abstract:has(+ .pf-abstract) {
+  margin-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  padding-bottom: 0.25em;
+}
+.pf-abstract + .pf-abstract {
+  margin-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  padding-top: 0.25em;
+}
+.pf-authors,
+.pf-caption,
+.pf-footnote,
+.pf-references {
+  font-size: 0.86em;
+  line-height: 1.74;
+  color: var(--pf-dim, #566276);
+}
+.pf-authors {
+  margin: 0.25em 0;
+}
+.pf-caption {
+  margin: 0.6em auto 1.65em;
+  max-width: 95%;
+  break-before: avoid;
+}
+.pf-picture {
+  display: block;
+  background: white;
+  max-width: 100%;
+  max-height: 64vh;
+  object-fit: contain;
+  margin: auto;
+}
+.pf-figure,
+.pf-table {
+  text-align: center;
+  margin: 1.6em auto 0.5em;
+  break-inside: avoid;
+}
+.pf-cite {
+  font-family: system-ui, sans-serif;
+  color: var(--pf-accent, #2457bd);
+  font-size: 0.88em;
+  margin-inline: 1px;
+}
+button.pf-cite {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+.pf-formula {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 1.35em 0;
+  break-inside: avoid;
+  min-width: 0;
+}
+.pf-number {
+  font:
+    normal 0.9em Georgia,
+    serif;
+  color: var(--pf-dim, #475467);
+}
+.pf-math {
+  border: none;
+  box-shadow: none;
+  color: inherit;
+  min-width: 0;
+  background: none;
+  font: inherit;
+  padding: 0;
+  max-width: 100%;
+  border-radius: 5px;
+  height: auto;
+}
+button.pf-math {
+  cursor: zoom-in;
+}
+button.pf-math:hover,
+.pf-math:focus-visible {
+  background: var(--pf-tint, #ebf1ff);
+  outline: 1px dashed var(--pf-accent, #426cc8);
+}
+.pf-math .katex {
+  font-size: 1.08em;
+}
+.pf-paper .katex-display {
+  margin: 0;
+}
+.pf-display {
+  flex: 1;
+  overflow: auto;
+  padding: 8px;
+  text-align: center;
+}
+.pf-inline {
+  display: inline-block;
+  vertical-align: baseline;
+  margin: 0 0.15em;
+}
+.pf-inline .pf-math-crop {
+  max-height: 1.3em;
+  vertical-align: middle;
+}
+.pf-math-crop {
+  max-width: 100%;
+  max-height: 28vh;
+  background: white;
+}
+.pf-review {
+  border-bottom: 2px dotted #df9a36;
+}
+.pf-raw,
+.pf-block pre {
+  white-space: pre-wrap;
+  font:
+    13px/1.7 ui-monospace,
+    monospace;
+  color: var(--pf-dim, #475467);
+  text-align: left;
+}
+.pf-block summary,
+.pf-separator,
+.pf-note,
+.pf-edit {
+  font:
+    12px/1.5 system-ui,
+    sans-serif;
+}
+.pf-block summary {
+  cursor: pointer;
+  color: var(--pf-dim, #64748b);
+}
+.pf-separator {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 2em 0;
+  color: var(--pf-dim, #7f8a9f);
+  break-after: avoid;
+}
+.pf-separator::before,
+.pf-separator::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: currentColor;
+  opacity: 0.16;
+}
+.pf-separator:first-child {
+  margin-top: 0;
+}
+.pf-note {
+  display: block;
+  color: #b26a0d;
+  margin: 4px 0;
+}
+.pf-edit {
+  display: block;
+  border: 1px solid #dbe6ff;
+  border-radius: 6px;
+  background: #fff;
+  color: #2256bf;
+  position: absolute;
+  right: -40px;
+  top: 0;
+  padding: 3px 5px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.16s;
+}
+.pf-block:hover > .pf-edit,
+.pf-block:focus-within > .pf-edit,
+.pf-edit:focus-visible {
+  opacity: 1;
+}
+.pf-edited {
+  box-shadow: -2px 0 0 #60b2a5;
+  padding-left: 10px;
+}
+.pf-block.focused {
+  background: var(--pf-tint, #ecf2ff);
+  outline: 5px solid var(--pf-tint, #ecf2ff);
+  border-radius: 3px;
+}
+@media (hover: none) {
+  .pf-edit {
+    opacity: 0.8;
+    position: static;
+    margin-top: 4px;
+  }
+}
+@media print {
+  .pf-edit,
+  .pf-note,
+  .pf-separator {
+    display: none !important;
+  }
+  .pf-paper {
+    font-size: 10.5pt;
+    line-height: 1.65;
+  }
+  .pf-picture {
+    max-height: 48vh;
+  }
+  .pf-math {
+    overflow: visible;
+  }
+  .pf-source {
+    color: #454f62;
+  }
+  .pf-block.focused {
+    outline: none;
+    background: none;
+  }
+}
+
+.pf-title h1,
+.pf-heading .pf-text {
+  text-wrap: balance;
+}
+
+/* A native grid remains selectable even if the TeX engine isn't installed. */
+.pf-grid-scroll {
+  position: relative;
+  overflow: auto;
+  max-width: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: #a6b7d2 transparent;
+  border-radius: 3px;
+  overscroll-behavior-inline: contain;
+}
+.pf-grid {
+  color: inherit;
+  width: max-content;
+  max-width: 100%;
+  min-width: min(100%, 18em);
+  margin: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-block: 1.8px solid currentColor;
+  font:
+    0.86em/1.5 Georgia,
+    'Noto Serif CJK SC',
+    serif;
+  font-variant-numeric: tabular-nums lining-nums;
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: pre-line;
+}
+.pf-grid.pf-wide-grid {
+  font-size: max(12px, 0.77em);
+}
+.pf-grid thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--pf-tint, #eff4fa);
+}
+.pf-grid :is(td, th) {
+  padding: 0.48em 0.72em;
+  vertical-align: middle;
+  max-width: 32em;
+  min-width: 2em;
+}
+.pf-grid th {
+  font-weight: 600;
+  border-bottom: 1px solid currentColor;
+}
+.pf-grid .pf-short-cell {
+  white-space: nowrap;
+}
+.pf-grid td:not(.pf-short-cell) {
+  min-width: 8.5em;
+}
+.pf-grid.pf-wide-grid :is(th, td) {
+  padding: 0.44em 0.49em;
+}
+.pf-grid .pf-tint-row {
+  background: var(--pf-tint, #edf3ff);
+}
+.pf-grid tbody tr:hover {
+  background: rgb(117 158 217 / 0.12);
+}
+.pf-grid .pf-midrule td {
+  border-top: 1px solid #96a4b8;
+}
+.pf-grid .pf-yes {
+  color: #168365;
+}
+.pf-grid .pf-no {
+  color: #cb4d43;
+}
+.pf-grid .katex {
+  font-size: 1.02em;
+}
+.pf-grid strong {
+  font-weight: 700;
+}
+.pf-table-tools,
+.pf-media-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 8px;
+  font:
+    12px/1.6 system-ui,
+    sans-serif;
+  color: var(--pf-dim, #687892);
+}
+.pf-table-tools button.pf-media-action {
+  font: inherit;
+  cursor: pointer;
+  color: var(--pf-accent, #315ccd);
+  border: none;
+  background: transparent;
+  padding: 2px;
+}
+.pf-table-tools button.pf-media-action:hover {
+  text-decoration: underline;
+}
+.pf-block .pf-picture {
+  height: auto;
+  width: auto;
+  max-height: min(60vh, 640px);
+  cursor: zoom-in;
+}
+.pf-block.pf-table .pf-picture {
+  max-height: min(68vh, 720px);
+}
+.pf-block .pf-picture:focus-visible,
+.pf-grid-scroll:focus-visible {
+  outline: 2px solid var(--pf-accent, #315ccd);
+  outline-offset: 3px;
+}
+dialog.pf-lightbox {
+  color: #1c2b42;
+  background: #fff;
+  padding: 0;
+  margin: auto;
+  width: 94vw;
+  max-width: 94vw;
+  height: 90vh;
+  height: 90dvh;
+  max-height: 90dvh;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 24px 80px #0b193947;
+}
+dialog.pf-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog.pf-lightbox::backdrop {
+  background: #0d192ebd;
+  backdrop-filter: blur(4px);
+}
+.pf-lightbox .pf-media-bar {
+  margin: 0;
+  padding: 12px 18px;
+  border-bottom: 1px solid #dde4ef;
+  color: #19253d;
+  gap: 6px;
+  font-size: 14px;
+}
+.pf-media-bar strong {
+  margin-right: auto;
+}
+.pf-media-bar button.pf-media-action {
+  float: none;
+  color: inherit;
+  padding: 4px 10px;
+  border: 1px solid #d9e1ee;
+  background: #fff;
+  border-radius: 7px;
+  font: inherit;
+  min-width: 33px;
+  cursor: pointer;
+}
+.pf-media-bar button.pf-media-action:hover {
+  background: #eff4fc;
+}
+.pf-media-bar button:disabled {
+  opacity: 0.4;
+}
+.pf-media-bar button:last-child {
+  margin-left: 8px;
+}
+.pf-media-stage {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: 12px;
+  overscroll-behavior: contain;
+}
+.pf-media-stage .pf-grid {
+  font-size: 16px;
+  flex: none;
+  max-width: none;
+}
+.pf-media-stage img.pf-picture {
+  max-width: none;
+  max-height: none;
+  height: auto;
+  margin: auto;
+  flex: none;
+}
+@media (max-width: 540px) {
+  .pf-lightbox .pf-media-bar {
+    padding: 9px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .pf-media-bar button.pf-media-action {
+    padding: 4px 8px;
+  }
+  .pf-grid-scroll .pf-grid {
+    font-size: 13px;
+    max-width: max(100%, 32rem);
+  }
+  .pf-block .pf-picture {
+    max-height: 50vh;
+  }
+}
+@media print {
+  .pf-table-tools,
+  dialog.pf-lightbox {
+    display: none !important;
+  }
+  .pf-grid-scroll {
+    max-height: none;
+    overflow: visible;
+  }
+  .pf-grid {
+    width: 100%;
+    min-width: 0;
+    font-size: 9pt;
+  }
+  .pf-grid.pf-wide-grid {
+    font-size: 7pt;
+  }
+  .pf-grid thead {
+    position: static;
+  }
+  .pf-grid .pf-short-cell {
+    white-space: normal;
+  }
+  .pf-grid :is(th, td) {
+    overflow-wrap: anywhere;
+    padding: 0.22em 0.31em;
+  }
+  .pf-block .pf-picture {
+    max-height: 55vh;
+  }
+}

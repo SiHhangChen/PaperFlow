@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>PaperFlow · 论文翻译与重排</title>
+    <link rel="icon" href="/static/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/katex/katex.min.css" />
+    <link rel="stylesheet" href="/static/reader.css" />
+    <link rel="stylesheet" href="/static/app.css" />
+    <script defer src="/static/katex/katex.min.js"></script>
+    <script defer src="/static/reader.js"></script>
+    <script defer src="/static/art.js"></script>
+    <script defer src="/static/app.js"></script>
+    <script defer src="/static/providers.js"></script>
+    <script defer src="/static/workspace.js"></script>
+  </head>
+  <body>
+    <header class="top" id="top">
+      <div class="shell top-inner">
+        <a class="brand" href="#home" aria-label="PaperFlow 工作台"
+          ><img src="/static/mark.svg" alt="" />PaperFlow</a
+        >
+        <nav class="primary-nav" aria-label="导航">
+          <a href="#home" data-nav="home">工作台</a><a href="#library" data-nav="library">我的文库</a>
+        </nav>
+        <div class="top-end">
+          <span class="local-state" id="server-state"><i></i><span>连接中</span></span>
+          <span class="divider"></span>
+          <button class="ghost" id="guide"><i data-icon="help"></i><span>使用指南</span></button>
+          <button class="square" id="system" title="运行环境" aria-label="运行环境">
+            <i data-icon="settings"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="shell" id="home" hidden>
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>论文翻译与重排</h1>
+          <p>从 LaTeX 源码或 PDF 出发，保留公式、图表与引用。</p>
+        </div>
+        <canvas id="surface" width="1160" height="330" aria-hidden="true"></canvas>
+      </section>
+      <form id="importer" class="panel" novalidate>
+        <div class="mode-bar">
+          <div class="tabs" role="tablist" aria-label="文档类型">
+            <button type="button" role="tab" data-mode="latex" aria-selected="true">
+              <i data-icon="code"></i>LaTeX 源码
+            </button>
+            <button type="button" role="tab" data-mode="pdf"><i data-icon="file"></i>PDF 重排</button>
+            <button type="button" role="tab" data-mode="formula">
+              <i data-icon="sigma"></i>公式识别
+            </button>
+          </div>
+          <button type="button" class="link small" id="sample"><i data-icon="play"></i>试用示例</button>
+        </div>
+        <div class="form-grid">
+          <div class="input-side">
+            <input type="file" id="file" hidden />
+            <div id="drop" tabindex="0" role="button" aria-label="选择文件">
+              <div id="empty-drop">
+                <div id="file-art" aria-hidden="true"></div>
+                <p>
+                  <span id="drop-text">拖拽源码文件到这里，或</span> <b>点击上传</b
+                  ><button type="button" id="source-paste">粘贴源码</button>
+                </p>
+                <small id="drop-types">支持 .tex、.zip、.tar.gz 格式，最大 100 MB</small>
+              </div>
+              <div id="selected" hidden>
+                <img id="selection-preview" alt="" hidden />
+                <i id="selection-icon" data-icon="file-check"></i>
+                <div class="file-title" id="file-name"></div>
+                <small id="file-meta"></small>
+                <button
+                  type="button"
+                  id="clear-file"
+                  class="square"
+                  title="移除文件"
+                  aria-label="移除文件"
+                >
+                  <i data-icon="x"></i>
+                </button>
+              </div>
+            </div>
+            <div id="arxiv-section">
+              <div class="or"><span>或</span></div>
+              <label class="arxiv" for="arxiv"
+                ><span class="arxiv-logo">ar<span>χ</span>iv</span>
+                <input
+                  id="arxiv"
+                  type="text"
+                  spellcheck="false"
+                  placeholder="输入 arXiv 链接或编号，例如 1706.03762"
+                  autocomplete="off"
+                  maxlength="400"
+                />
+              </label>
+            </div>
+            <div id="pdf-section" hidden>
+              <label class="field-head" for="pages"
+                >处理页码 <small>留空处理全部，最多 150 页</small></label
+              >
+              <input class="input" id="pages" placeholder="全部页面，或输入 1-5, 8" maxlength="500" />
+            </div>
+            <div id="paste-hint" hidden>
+              <i data-icon="clipboard"></i>也可以直接按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 粘贴公式截图
+            </div>
+          </div>
+          <div class="setting-side">
+            <div class="normal-fields" id="normal-fields">
+              <div>
+                <label class="field-head" for="language">翻译方向</label>
+                <div class="select language">
+                  <span>英语</span><i data-icon="arrow"></i
+                  ><select id="language" aria-label="目标语言">
+                    <option value="zh">简体中文</option>
+                    <option value="none">保留原文</option></select
+                  ><i data-icon="down"></i>
+                </div>
+              </div>
+              <div>
+                <div class="field-head engine-label">
+                  <label for="engine">翻译模型</label>
+                  <button id="api-settings" class="link" type="button">配置 API</button>
+                </div>
+                <div class="select model">
+                  <i data-icon="chip"></i
+                  ><select id="engine" aria-label="翻译模型"></select
+                  ><i data-icon="down"></i>
+                </div>
+              </div>
+              <button type="button" class="options" id="options">
+                <i data-icon="adjust"></i><span>术语表与高级设置</span
+                ><span id="custom-dot" hidden></span><i data-icon="right"></i>
+              </button>
+            </div>
+            <div id="formula-settings" hidden>
+              <p class="mini-title">公式转 LaTeX</p>
+              <p>上传单个公式的截图，识别后可核对原图、修改代码并实时预览。</p>
+              <div class="mini-formula" id="mini-formula"></div>
+            </div>
+            <button class="primary start" id="start" type="submit">
+              <span>开始翻译</span><i data-icon="arrow"></i>
+            </button>
+          </div>
+        </div>
+        <div id="external" class="notice" hidden></div>
+        <div id="form-error" class="error-box" role="alert" hidden></div>
+      </form>
+      <section class="recents">
+        <div class="section-head">
+          <h2 id="recents-title">示例文档</h2>
+          <a id="all-link" class="minor" href="#library" hidden>查看全部<i data-icon="right"></i></a>
+        </div>
+        <div id="recent-list" class="cards"></div>
+      </section>
+      <footer>
+        <i data-icon="lock"></i><span id="privacy">使用本地模型时，文件和译文仅保存在这台设备上。</span>
+      </footer>
+    </main>
+    <main id="library" class="shell page" hidden>
+      <div class="page-heading">
+        <h1>我的文库 <span id="count"></span></h1>
+        <a class="primary" href="#home"><i data-icon="plus"></i>新建翻译</a>
+      </div>
+      <div class="tools">
+        <label class="search"
+          ><i data-icon="search"></i><input id="search" type="search" placeholder="搜索文档名或标题"
+        /></label>
+        <div class="select">
+          <select id="filter" aria-label="筛选文档类型">
+            <option value="">全部类型</option>
+            <option value="latex">LaTeX 源码</option>
+            <option value="pdf">PDF 重排</option>
+            <option value="formula">公式识别</option></select
+          ><i data-icon="down"></i>
+        </div>
+      </div>
+      <div class="panel history" id="history"></div>
+    </main>
+    <main id="progress" class="shell page" hidden>
+      <a class="minor" href="#home"><i data-icon="back"></i>返回工作台</a>
+      <section class="panel process">
+        <div class="process-icon" id="process-icon"></div>
+        <h1 id="progress-title">正在处理</h1>
+        <div id="progress-name"></div>
+        <div class="bar"><div id="done-bar"></div></div>
+        <div class="bar-meta" role="status"><span id="step"></span><strong id="pct"></strong></div>
+        <p id="error-message" hidden></p>
+        <div class="actions">
+          <a href="#library" class="secondary">返回文库</a
+          ><button class="secondary" id="cancel">停止处理</button
+          ><button class="primary" id="retry" hidden>继续处理</button>
+        </div>
+        <small id="process-note">任务在本机运行，离开这个页面后仍会继续。</small>
+      </section>
+    </main>
+    <main id="workspace" hidden></main>
+    <dialog id="dialog">
+      <form id="dialog-form">
+        <div class="dialog-top">
+          <h2 id="dialog-title"></h2>
+          <button type="button" class="square" id="dismiss" title="关闭" aria-label="关闭">
+            <i data-icon="x"></i>
+          </button>
+        </div>
+        <div class="dialog-body" id="dialog-body"></div>
+        <div class="error-box" id="dialog-error" hidden></div>
+        <div class="actions" id="dialog-actions"></div>
+      </form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

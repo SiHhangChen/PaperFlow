@@ -1,0 +1,26 @@
+# Private settings, uploaded papers, credentials and local exports
+.paperflow/
+.env
+.env.*
+!.env.example
+api.json
+*.pem
+*.key
+*.p12
+tmp/
+output/
+
+# Downloaded models, runtimes and build caches
+.venv/
+.cache/
+.models/
+.tools/
+*.gguf
+*.onnx
+*.safetensors
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+.coverage
+.DS_Store

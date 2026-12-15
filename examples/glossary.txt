@@ -1,0 +1,8 @@
+# 每行一对术语，可在网页的“术语表与高级设置”中直接粘贴。
+self-attention = 自注意力
+multi-head attention = 多头注意力
+embedding = 嵌入表示
+feed-forward network = 前馈网络
+sample mean = 样本均值
+noise variance = 噪声方差
+correlation coefficient = 相关系数

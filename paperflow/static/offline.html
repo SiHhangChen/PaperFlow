@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>{{name}} · PaperFlow</title>
+<style>{{style}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#16243c;background:#f7f8fa}header{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid #dce2ed;padding:12px 5vw;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header strong{margin-right:auto;letter-spacing:-.05em;font-size:19px}header strong i{color:#315cca}
+header button,select,dialog button{font:inherit;font-size:14px;background:white;border:1px solid #dee4ee;color:#294068;padding:6px 11px;border-radius:7px;cursor:pointer}
+main{background:#fff;max-width:940px;margin:32px auto;padding:6vw clamp(20px,6vw,88px);box-shadow:0 1px 8px #243b6510;border-radius:12px}
+dialog{border:0;border-radius:14px;box-shadow:0 20px 100px #12203c30;padding:24px;width:min(90vw,660px)}dialog::backdrop{background:#13244566}dialog img{max-width:100%;display:block;margin:12px auto}dialog textarea{display:block;width:100%;margin:16px 0;min-height:120px;border:1px solid #d9dfea;padding:14px;font:14px/1.6 monospace}dialog button{float:right}
+@media(max-width:600px){main{margin:0}header{gap:4px;padding:10px 12px}header button,select{font-size:12px;padding:6px}header strong{font-size:16px}}
+@media print{header,dialog{display:none!important}main,body{margin:0;padding:0;background:white;box-shadow:none}main{max-width:none}}
+</style></head>
+<body>
+<header><strong>Paper<i>Flow</i></strong><select id="mode" aria-label="阅读模式"><option value="both">双语对照</option><option value="target">译文</option><option value="source">原文</option></select><button id="smaller">A−</button><button id="larger">A＋</button><button id="print">打印 / PDF</button></header>
+<main><article id="reader" class="pf-paper"></article></main>
+<dialog id="formula"><strong>LaTeX 公式</strong><button id="close">关闭</button><textarea id="tex" aria-label="公式代码" readonly></textarea><img id="crop" alt="原始公式"><button id="copy">复制 LaTeX</button></dialog>
+<script id="data" type="application/json">{{payload}}</script>
+<script>{{script}}</script>
+<script>
+const byId = id => document.getElementById(id), doc = JSON.parse(byId('data').textContent);
+const select = byId('mode');
+let size = 17;
+if (!doc.translated) {select.value='target'; select.hidden=true}
+function draw() {
+  PaperReader.draw(byId('reader'), doc, {mode: select.value, eager:true, onMath(i,k){
+    const b=doc.blocks[i], t=k==null?b:b.tokens[k];
+    byId('tex').value=k==null?(b.target||b.source):t.text;
+    byId('crop').hidden=!t.image;
+    byId('crop').style.display=t.image?'block':'none';
+    if (t.image) byId('crop').src=doc.assets[t.image];
+    byId('formula').showModal();
+  }});
+}
+select.onchange=draw;
+byId('close').onclick=()=>byId('formula').close();
+byId('copy').onclick=()=>{byId('tex').select();document.execCommand('copy')};
+byId('smaller').onclick=()=>document.body.style.setProperty('--pf-size', (size=Math.max(13,size-1))+'px');
+byId('larger').onclick=()=>document.body.style.setProperty('--pf-size', (size=Math.min(28,size+1))+'px');
+byId('print').onclick=()=>window.print();
+draw();
+</script></body></html>

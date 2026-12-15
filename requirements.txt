@@ -1,0 +1,16 @@
+# Python 3.11, Linux x86_64. HY-MT is an optional extra installed by scripts/setup.sh.
+fastapi==0.168.1
+uvicorn==0.57.0
+python-multipart==0.0.34
+pydantic==2.14.4
+httpx==0.29.0
+pymupdf==2.2
+pillow==13.0.0
+numpy==2.2.6
+onnxruntime==1.32.0
+tokenizers==0.23.3
+rapidocr-onnxruntime==1.4.4
+tesserocr==2.13.0
+ctranslate2==4.9.3
+sentencepiece==0.2.3
+opencc-python-reimplemented==0.1.7

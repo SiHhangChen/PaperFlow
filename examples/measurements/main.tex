@@ -1,0 +1,37 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,multicol,caption,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{19315A}
+\definecolor{ruleblue}{HTML}{295BCA}
+\hypersetup{colorlinks=true,linkcolor=ruleblue,citecolor=ruleblue,urlcolor=ruleblue}
+\setlength{\columnsep}{7mm}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\baselinestretch}{1.09}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}\textbf{PaperFlow}\quad / \quad Signal processing}
+\fancyhead[R]{\sffamily\small\color{ink}Research note \quad 01}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Averaging Noisy Measurements}
+\author{PaperFlow Lab}
+\date{}
+\makeatletter
+\renewcommand{\maketitle}{\par\vspace*{2mm}
+{\LARGE\bfseries\color{ink}\@title\par}
+\vspace{1.8mm}{\small\sffamily\@author\par}\vspace{3mm}}
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+Repeated measurements can improve precision, but the size of the improvement depends on how the errors are related. We derive the variance of the sample mean and show why a shared source of noise sets a limit on precision.
+\end{abstract}
+
+\begin{multicols}{2}
+\input{sections/model}
+\input{sections/results}
+\end{multicols}
+\end{document}
